@@ -2,7 +2,9 @@ import requests
 from datetime import datetime, timezone, timedelta
 from PIL import Image, ImageDraw, ImageFont
 
-base_url = "https://" + "https://open-meteo.com" + "/v1/forecast"
+host = "api." + "open-meteo" + ".com"
+base_url = "https://" + host + "/v1/forecast"
+
 params = {
     "latitude": 55.75,
     "longitude": 37.61,
