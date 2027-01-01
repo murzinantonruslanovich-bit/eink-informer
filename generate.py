@@ -125,7 +125,7 @@ draw_weather_icon(515, 615, tom_code, scale=0.75)
 draw.text((40, 610), f"{tom_max:+d}° / {tom_min:+d}° — {get_weather_text(tom_code)}", fill=fg_color, font=font_info)
 
 # Подвал
-draw.line([(40, 725), (560, 725)], fill=line_color, width=2)
-draw.text((40, 745), f"Москва  •  обновлено в {updated_str}", fill=sec_color, font=font_foot)
+draw.line([(40, 690), (560, 690)], fill=line_color, width=2)
+draw.text((40, 710), f"Москва  •  обновлено в {updated_str}", fill=sec_color, font=font_foot)
 
 img.save("dashboard.png")
