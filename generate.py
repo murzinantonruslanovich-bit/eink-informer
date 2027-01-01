@@ -109,8 +109,8 @@ draw_weather_icon(480, 275, wcode, scale=1.25)
 
 draw.text((40, 365), get_weather_text(wcode), fill=fg_color, font=font_desc)
 draw.text((40, 422), f"Ощущается как {feels:+d}°  •  Днём {t_max:+d}° / Ночью {t_min:+d}°", fill=sec_color, font=font_info)
-draw.text((40, 464), f"Ощущается как {feels:+d}°  •  Днём {t_max:+d}° / Ночью {t_min:+d}°", fill=sec_color, font=font_info)
-draw.text((40, 486), f"Ветер: {wind} м/с  •  Влажность: {humidity}%", fill=sec_color, font=font_info)
+draw.text((40, 464), f"Ощущается как {feels:+d}°  •  Ночью {t_min:+d}°", fill=sec_color, font=font_info)
+draw.text((40, 506), f"Ветер: {wind} м/с  •  Влажность: {humidity}%", fill=sec_color, font=font_info)
 
 
 # Блок прогноза на завтра
