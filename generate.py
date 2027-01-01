@@ -99,24 +99,23 @@ def draw_weather_icon(cx, cy, code, scale=1.0):
                 draw.ellipse([sx - 3, sy - 3, sx + 3, sy + 3], fill=fg_color)
 
 # Верх: Дата и день недели
-draw.text((40, 38), day_str, fill=fg_color, font=font_date)
-draw.text((40, 112), weekday_str, fill=sec_color, font=font_week)
-draw.line([(40, 168), (560, 168)], fill=fg_color, width=3)
+draw.text((40, 42), day_str, fill=fg_color, font=font_date)
+draw.text((40, 118), weekday_str, fill=sec_color, font=font_week)
+draw.line([(40, 175), (560, 175)], fill=fg_color, width=3)
 
 # Центр: Температура и иконка
-draw.text((38, 192), f"{temp:+d}°", fill=fg_color, font=font_temp)
-draw_weather_icon(480, 265, wcode, scale=1.25)
+draw.text((38, 205), f"{temp:+d}°", fill=fg_color, font=font_temp)
+draw_weather_icon(480, 275, wcode, scale=1.25)
 
-draw.text((40, 350), get_weather_text(wcode), fill=fg_color, font=font_desc)
-draw.text((40, 405), f"Ощущается как {feels:+d}°", fill=sec_color, font=font_info)
-draw.text((40, 445), f"Днём {t_max:+d}°  •  Ночью {t_min:+d}°", fill=sec_color, font=font_info)
-draw.text((40, 485), f"Ветер: {wind} м/с  •  Влажность: {humidity}%", fill=sec_color, font=font_info)
+draw.text((40, 365), get_weather_text(wcode), fill=fg_color, font=font_desc)
+draw.text((40, 422), f"Ощущается как {feels:+d}°  •  Днём {t_max:+d}° / Ночью {t_min:+d}°", fill=sec_color, font=font_info)
+draw.text((40, 464), f"Ветер: {wind} м/с  •  Влажность: {humidity}%", fill=sec_color, font=font_info)
 
 # Блок прогноза на завтра
-draw.line([(40, 542), (560, 542)], fill=line_color, width=2)
-draw.text((40, 565), "ЗАВТРА", fill=sec_color, font=font_tom_title)
-draw_weather_icon(515, 615, tom_code, scale=0.75)
-draw.text((40, 610), f"{tom_max:+d}° / {tom_min:+d}° — {get_weather_text(tom_code)}", fill=fg_color, font=font_info)
+draw.line([(40, 525), (560, 525)], fill=line_color, width=2)
+draw.text((40, 550), "ЗАВТРА", fill=sec_color, font=font_tom_title)
+draw_weather_icon(495, 605, tom_code, scale=0.8)
+draw.text((40, 595), f"{tom_max:+d}° / {tom_min:+d}°  —  {get_weather_text(tom_code)}", fill=fg_color, font=font_info)
 
 # Подвал
 draw.line([(40, 725), (560, 725)], fill=line_color, width=2)
