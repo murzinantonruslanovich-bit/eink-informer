@@ -2,8 +2,15 @@ import requests
 from datetime import datetime, timezone, timedelta
 from PIL import Image, ImageDraw, ImageFont
 
-url = "https://open-meteo.com"
-data = requests.get(url, timeout=15).json()
+base_url = "https://open-meteo.com"
+params = {
+    "latitude": 55.75,
+    "longitude": 37.61,
+    "current_weather": "true",
+    "daily": "temperature_2m_max,temperature_2m_min",
+    "timezone": "Europe/Moscow"
+}
+data = requests.get(base_url, params=params, timeout=15).json()
 
 temp = round(data["current_weather"]["temperature"])
 t_max = round(data["daily"]["temperature_2m_max"][0])
