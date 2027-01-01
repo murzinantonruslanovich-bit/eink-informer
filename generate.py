@@ -52,11 +52,17 @@ weekday_str = weekdays[msk.weekday()]
 updated_str = msk.strftime("%H:%M")
 
 # Автоматическая ночная тема (с 22:00 до 07:00)
-is_night = msk.hour >= 22 or msk.hour < 7
-bg_color = 0 if is_night else 255
-fg_color = 255 if is_night else 0
-sec_color = 190 if is_night else 75
-line_color = 110 if is_night else 150
+#is_night = msk.hour >= 22 or msk.hour < 7
+#bg_color = 0 if is_night else 255
+#fg_color = 255 if is_night else 0
+#sec_color = 190 if is_night else 75
+#line_color = 110 if is_night else 150
+
+bg_color = 255
+fg_color = 0
+sec_color = 75
+line_color = 150
+
 
 # 3. Создание холста 600x800
 img = Image.new("L", (600, 800), color=bg_color)
