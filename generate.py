@@ -108,7 +108,7 @@ draw.text((38, 205), f"{temp:+d}°", fill=fg_color, font=font_temp)
 draw_weather_icon(480, 275, wcode, scale=1.25)
 
 draw.text((40, 365), get_weather_text(wcode), fill=fg_color, font=font_desc)
-draw.text((40, 422), f"Ощущается как {feels:+d}°
+draw.text((40, 422), f"Ощущается как {feels:+d}°)
 draw.text((40, 464), Днём {t_max:+d}° / Ночью {t_min:+d}°", fill=sec_color, font=font_info)
 draw.text((40, 484), f"Ветер: {wind} м/с  •  Влажность: {humidity}%", fill=sec_color, font=font_info)
 
