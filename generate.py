@@ -121,4 +121,14 @@ draw.text((40, 595), f"{tom_max:+d}° / {tom_min:+d}°  —  {get_weather_text(t
 draw.line([(40, 725), (560, 725)], fill=line_color, width=2)
 draw.text((40, 745), f"Москва  •  обновлено в {updated_str}", fill=sec_color, font=font_foot)
 
+import glob, os
+for old_f in glob.glob("dash_*.png"):
+    os.remove(old_f)
+
+fname = f"dash_{msk.strftime('%H%M')}.png"
+img.save(fname)
 img.save("dashboard.png")
+
+with open("latest.txt", "w") as f:
+    f.write(fname)
+
