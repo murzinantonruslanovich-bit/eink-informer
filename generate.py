@@ -66,7 +66,7 @@ font_date = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold
 font_week = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 34)
 font_temp = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 132)
 font_desc = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 36)
-font_info = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 28)
+font_info = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 24)
 font_tom_title = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 30)
 font_foot = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 22)
 
@@ -116,7 +116,7 @@ draw.text((40, 464), f"Ветер: {wind} м/с  •  Влажность: {humid
 # Блок прогноза на завтра
 draw.line([(40, 525), (560, 525)], fill=line_color, width=2)
 draw.text((40, 550), "ЗАВТРА", fill=sec_color, font=font_tom_title)
-draw_weather_icon(495, 605, tom_code, scale=0.8)
+draw_weather_icon(515, 595, tom_code, scale=0.75)
 draw.text((40, 595), f"{tom_max:+d}° / {tom_min:+d}°  —  {get_weather_text(tom_code)}", fill=fg_color, font=font_info)
 
 # Подвал
