@@ -1,0 +1,25 @@
+name: Update E-Ink Dashboard
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install requests pillow
+      - run: python generate.py
+      - run: |
+          git config user.name "GitHub Action"
+          git config user.email "action@github.com"
+          git add dashboard.png
+          git commit -m "Update dashboard" || exit 0
+          git push
