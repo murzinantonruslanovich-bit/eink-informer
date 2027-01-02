@@ -13,7 +13,9 @@ params = {
     "daily": "weather_code,temperature_2m_max,temperature_2m_min",
     "wind_speed_unit": "ms",
     "timezone": "Europe/Moscow",
-    "forecast_days": 2
+    "forecast_days": 2,
+    "hourly": "temperature_2m,precipitation_probability,weather_code",
+
 }
 data = None
 for _ in range(3):
@@ -129,15 +131,28 @@ draw.text((40, 350), get_weather_text(wcode), fill=fg_color, font=font_desc)
 draw.text((40, 405), f"Ощущается как {feels:+d}°", fill=sec_color, font=font_info)
 draw.text((40, 445), f"Днём {t_max:+d}°  •  Ночью {t_min:+d}°", fill=sec_color, font=font_info)
 draw.text((40, 485), f"Ветер: {wind} м/с  •  Влажность: {humidity}%", fill=sec_color, font=font_info)
+font_small = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 20)
+draw.line([(40, 520), (560, 520)], fill=150, width=2)
+now_key = msk.strftime("%Y-%m-%dT%H:00")
+h_times = data["hourly"]["time"]
+start_i = h_times.index(now_key) if now_key in h_times else 0
+pts, h_temps = [], [round(data["hourly"]["temperature_2m"][start_i + k]) for k in range(1, 6)]
+low_t = min(h_temps)
+for k in range(5):
+    idx = start_i + 1 + k
+    cx = 85 + k * 107
+    draw.text((cx - 26, 530), h_times[idx][-5:], fill=75, font=font_small)
+    draw_weather_icon(cx, 578, data["hourly"]["weather_code"][idx], scale=0.45)
+    draw.text((cx - 18, 608), f"{data['hourly']['precipitation_probability'][idx]}%", fill=75, font=font_small)
+    py = 655 - (h_temps[k] - low_t) * 4
+    pts.append((cx, py))
+    draw.text((cx - 18, py - 24), f"{h_temps[k]:+d}°", fill=0, font=font_small)
+    draw.ellipse([cx - 4, py - 4, cx + 4, py + 4], fill=0)
+draw.line(pts, fill=0, width=3)
 
 # Блок прогноза на завтра
-draw.line([(40, 542), (560, 542)], fill=line_color, width=2)
-draw.text((40, 565), "ЗАВТРА", fill=sec_color, font=font_tom_title)
-draw_weather_icon(515, 615, tom_code, scale=0.75)
-draw.text((40, 610), f"{tom_max:+d}° / {tom_min:+d}° — {get_weather_text(tom_code)}", fill=fg_color, font=font_info)
-
-# Подвал
-draw.line([(40, 690), (560, 690)], fill=line_color, width=2)
-draw.text((40, 710), f"Москва  •  обновлено в {updated_str}", fill=sec_color, font=font_foot)
-
+draw.line([(40, 675), (560, 675)], fill=150, width=2)
+draw.text((40, 685), f"ЗАВТРА: {tom_max:+d}° / {tom_min:+d}° — {get_weather_text(tom_code)}", fill=0, font=font_foot)
+draw.line([(40, 720), (560, 720)], fill=150, width=2)
+draw.text((40, 730), f"Москва  •  обновлено в {updated_str}", fill=75, font=font_foot)
 img.save("dashboard.png")
