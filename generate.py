@@ -1,8 +1,5 @@
 import requests
-import requests
 import time
-from datetime import datetime, timezone, timedelta
-from PIL import Image, ImageDraw, ImageFont
 from datetime import datetime, timezone, timedelta
 from PIL import Image, ImageDraw, ImageFont
 
@@ -18,7 +15,7 @@ params = {
     "timezone": "Europe/Moscow",
     "forecast_days": 2
 }
-data = requests.get(base_url, params=params, timeoudata = None
+data = None
 for _ in range(3):
     try:
         resp = requests.get(base_url, params=params, timeout=20)
@@ -31,8 +28,6 @@ for _ in range(3):
 
 if not data:
     raise RuntimeError("Не удалось получить данные от Open-Meteo после 3 попыток")
-t=15).json()
-
 cur = data["current"]
 daily = data["daily"]
 
