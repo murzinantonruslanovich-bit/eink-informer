@@ -7,8 +7,8 @@ from PIL import Image, ImageDraw, ImageFont
 host = "api." + "open-meteo" + ".com"
 base_url = "https://" + host + "/v1/forecast"
 params = {
-    "latitude": 55.7558,
-    "longitude": 37.6173,
+    "latitude": 55.6948,
+    "longitude": 37.3396,
     "current": "temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m",
     "daily": "weather_code,temperature_2m_max,temperature_2m_min",
     "wind_speed_unit": "ms",
@@ -154,5 +154,5 @@ draw.line(pts, fill=0, width=3)
 draw.line([(40, 675), (560, 675)], fill=150, width=2)
 draw.text((40, 685), f"ЗАВТРА: {tom_max:+d}° / {tom_min:+d}° — {get_weather_text(tom_code)}", fill=0, font=font_foot)
 draw.line([(40, 720), (560, 720)], fill=150, width=2)
-draw.text((40, 730), f"Москва  •  обновлено в {updated_str}", fill=75, font=font_foot)
+draw.text((40, 730), f"Трёхгорка (Одинцово)  •  обновлено в {updated_str}", fill=75, font=font_foot)
 img.save("dashboard.png")
